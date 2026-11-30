@@ -32,3 +32,87 @@ stages:
       hash: md5
       md5: d8a1e126a891b9afbc98624c84c139a4
       size: 443367
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/sms_cleaned.csv
+      hash: md5
+      md5: d8a1e126a891b9afbc98624c84c139a4
+      size: 443367
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 5ee4e36de698938427302794139f25e7
+      size: 2718
+    outs:
+    - path: data/features/X_test.pkl
+      hash: md5
+      md5: d8b1ae09c7d986dbbc0cc2af9c53a33f
+      size: 186547
+    - path: data/features/X_train.pkl
+      hash: md5
+      md5: b54fd14a8af6b2e6f51f8da8ad553354
+      size: 808395
+    - path: data/features/y_test.pkl
+      hash: md5
+      md5: b9b93f3031da077d4c4f2e5f7cd86648
+      size: 33872
+    - path: data/features/y_train.pkl
+      hash: md5
+      md5: c4758651e21b1b7ee02e777ec41c3811
+      size: 133112
+    - path: models/tfidf_vectorizer.pkl
+      hash: md5
+      md5: 992a2dd5aa11aff421379ce09954a178
+      size: 186143
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/features/X_train.pkl
+      hash: md5
+      md5: b54fd14a8af6b2e6f51f8da8ad553354
+      size: 808395
+    - path: data/features/y_train.pkl
+      hash: md5
+      md5: c4758651e21b1b7ee02e777ec41c3811
+      size: 133112
+    - path: src/model_building.py
+      hash: md5
+      md5: d0a31597154bc4d547dbf6b49621a257
+      size: 1636
+    outs:
+    - path: models/logistic_regression.pkl
+      hash: md5
+      md5: d206c226f775780e7e7cc8d4bd7bd0b5
+      size: 40863
+    - path: models/naive_bayes.pkl
+      hash: md5
+      md5: 80838fb6bc8288b37787d9115dd20189
+      size: 160791
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/features/X_test.pkl
+      hash: md5
+      md5: d8b1ae09c7d986dbbc0cc2af9c53a33f
+      size: 186547
+    - path: data/features/y_test.pkl
+      hash: md5
+      md5: b9b93f3031da077d4c4f2e5f7cd86648
+      size: 33872
+    - path: models/logistic_regression.pkl
+      hash: md5
+      md5: d206c226f775780e7e7cc8d4bd7bd0b5
+      size: 40863
+    - path: models/naive_bayes.pkl
+      hash: md5
+      md5: 80838fb6bc8288b37787d9115dd20189
+      size: 160791
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: fce33ccc38ef10546b4300f46b399d8c
+      size: 2518
+    outs:
+    - path: reports/evaluation.json
+      hash: md5
+      md5: 0f58afe287aac18ec7d43811cc0b234b
+      size: 817
